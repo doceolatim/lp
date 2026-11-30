@@ -1,0 +1,134 @@
+/* Tokens copiados de doceolatim/design/tokens.css */
+:root {
+  --tinta: #1b2942; --tinta-suave: #24344f; --marfim: #f6f1e7; --pergaminho: #ece4d4;
+  --pedra: #d8d1c5; --rubrica: #9b3a2e; --bronze-claro: #c8a677; --bronze-escuro: #7a5a34;
+  --carvao: #252525; --branco: #ffffff;
+  --verde: #137a3b; --verde-claro: #3fd47a;
+  --display: "Cormorant Garamond", Garamond, Georgia, serif;
+  --texto: "EB Garamond", Garamond, Georgia, serif;
+  --ui: "Source Sans 3", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--marfim); color: var(--tinta); font: 400 20px/1.6 var(--texto); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-underline-offset: 0.2em; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0 0 16px; text-wrap: balance; }
+h1 { font-size: clamp(38px, 5.4vw, 62px); }
+h2 { font-size: clamp(30px, 4vw, 44px); }
+h3 { font-size: 25px; }
+h1 em, h2 em { display: block; font-weight: 500; color: var(--bronze-escuro); }
+.escuro h1 em, .escuro h2 em { color: var(--bronze-claro); }
+p { margin: 0 0 16px; }
+
+:focus-visible { outline: 3px solid var(--rubrica); outline-offset: 3px; }
+.escuro :focus-visible { outline-color: var(--bronze-claro); }
+main:focus { outline: none; }
+.pular { position: absolute; left: 8px; top: -100px; background: var(--branco); padding: 12px 16px; z-index: 20; font: 600 16px var(--ui); }
+.pular:focus { top: 8px; }
+
+.miolo { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.estreito { max-width: 720px; }
+.secao { padding: clamp(48px, 8vw, 88px) 0; }
+.pergaminho { background: var(--pergaminho); }
+.escuro { background: var(--tinta); color: var(--marfim); }
+.legenda { font: 600 13px/1.4 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--bronze-escuro); margin-bottom: 12px; }
+.escuro .legenda { color: var(--bronze-claro); }
+.nota { font-size: 16px; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 28px; border-radius: 6px; background: var(--tinta); color: var(--marfim); border: 2px solid var(--tinta); font: 600 18px/1.3 var(--ui); text-decoration: none; text-align: center; }
+.botao-claro { background: var(--marfim); color: var(--tinta); border-color: var(--marfim); }
+.botao-pequeno { min-height: 44px; padding: 8px 20px; font-size: 16px; }
+
+.topo { border-bottom: 1px solid var(--pedra); }
+.topo-miolo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+.logo img { width: 130px; }
+.topo ul, .rodape ul { display: flex; flex-wrap: wrap; gap: 8px 28px; list-style: none; margin: 0; padding: 0; font: 400 16px var(--ui); }
+.topo nav a, .rodape a { display: inline-block; padding: 10px 0; }
+
+.hero { padding: clamp(40px, 6vw, 80px) 0; }
+.hero-grade { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+.chamada { font-size: 22px; max-width: 34em; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin: 28px 0; }
+.selos { display: flex; flex-wrap: wrap; gap: 8px 24px; padding: 20px 0 0; margin: 0; list-style: none; border-top: 1px solid var(--tinta-suave); font: 400 16px var(--ui); }
+.selos li::before { content: ""; display: inline-block; width: 14px; height: 1px; background: var(--bronze-claro); vertical-align: middle; margin-right: 8px; }
+.capa { width: 100%; max-width: 400px; justify-self: center; border: 1px solid var(--bronze-claro); transform: rotate(2deg); }
+
+.aviso { background: var(--rubrica); color: var(--branco); text-align: center; font: 600 17px/1.5 var(--ui); padding: 16px 0; }
+.aviso p { margin-block: 0; }
+
+blockquote { margin: 40px 0 0; padding: 24px 0 0; border-top: 1px solid var(--pedra); }
+blockquote [lang="la"] { font-size: 26px; margin-bottom: 4px; }
+.traducao { font-style: italic; color: var(--carvao); }
+blockquote footer { font: italic 500 19px var(--display); }
+
+.grade-3, .grade-4 { display: grid; gap: 32px; list-style: none; padding: 0; margin: 40px 0 0; }
+.grade-3 { grid-template-columns: repeat(3, 1fr); }
+.grade-4 { grid-template-columns: repeat(4, 1fr); }
+.grade-3 > li, .grade-4 > div { border-top: 3px solid var(--tinta); padding-top: 16px; }
+.grade-4 ol { padding-left: 24px; margin: 0; }
+.grade-4 + .nota { margin-top: 32px; }
+.passos { counter-reset: passo; }
+.passos li::before { counter-increment: passo; content: counter(passo); font: 600 48px/1 var(--display); color: var(--rubrica); }
+
+.paginas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; padding: 0; margin: 40px 0 0; }
+figure { margin: 0; }
+figure img { border: 1px solid var(--pedra); background: var(--branco); width: 100%; }
+figcaption { font-style: italic; font-size: 18px; margin-top: 8px; }
+
+.professora { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: center; }
+.professora img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+
+details { border-bottom: 1px solid var(--pedra); }
+summary { cursor: pointer; padding: 20px 0; font: 600 19px/1.4 var(--ui); }
+summary::marker { color: var(--rubrica); }
+
+.final { padding: clamp(56px, 8vw, 96px) 0; text-align: center; }
+.final img { margin: 0 auto 24px; }
+.final .botao { margin-top: 16px; }
+.rodape { border-top: 1px solid var(--tinta-suave); padding: 32px 0; font: 400 16px var(--ui); }
+.rodape-miolo { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; }
+.rodape p { margin: 0; }
+.barra-movel { display: none; }
+
+@media (max-width: 960px) {
+  .grade-3 { grid-template-columns: repeat(2, 1fr); }
+  .paginas { gap: 16px; }
+  .grade-4 { grid-template-columns: repeat(2, 1fr); }
+  .topo nav { display: none; }
+}
+@media (max-width: 860px) {
+  .hero-grade { grid-template-columns: 1fr; gap: 40px; }
+  .capa { max-width: 70%; }
+  .professora { grid-template-columns: 1fr; gap: 24px; }
+  .professora img { max-width: 220px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 18px; padding-bottom: 80px; }
+  .grade-3, .grade-4 { grid-template-columns: 1fr; }
+  .paginas { grid-template-columns: 1fr; max-width: 360px; margin-inline: auto; }
+  .topo .botao { display: none; }
+  .barra-movel { display: flex; position: fixed; inset: auto 0 0 0; z-index: 10; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--marfim); border-top: 1px solid var(--pedra); }
+  .barra-movel .botao { width: 100%; }
+  html { scroll-padding-bottom: 90px; }
+}
+
+/* Sem isto, as Garamond trocam u por v em trechos lang="la" */
+[lang="la"] { font-feature-settings: "locl" 0; }
+
+/* Botão de compra: verde sobre fundos claros, verde-claro sobre tinta (contraste AA nos dois) */
+.botao-comprar { min-height: 64px; padding: 16px 36px; font-size: 21px; background: var(--verde); border-color: var(--verde); color: var(--branco); }
+.botao-comprar::after { content: "\2192" / ""; margin-left: 12px; }
+.escuro .botao-comprar { background: var(--verde-claro); border-color: var(--verde-claro); color: var(--tinta); }
+.botao-comprar.botao-pequeno { min-height: 48px; padding: 10px 22px; font-size: 17px; }
+.barra-movel .botao-comprar { min-height: 56px; padding: 12px 16px; font-size: 19px; }
+/* Três pulsos e para (menos de 5 s) */
+@media (prefers-reduced-motion: no-preference) {
+  .botao-comprar:not(.botao-pequeno) { animation: pulso 1.4s ease-in-out 0.6s 3; }
+}
+@keyframes pulso { 50% { transform: scale(1.05); } }
+@media (max-width: 600px) {
+  .topo .botao-comprar { display: none; }
+  .acoes .botao-comprar { width: 100%; padding-inline: 12px; font-size: 19px; }
+}

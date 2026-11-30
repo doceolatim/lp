@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://doceolatim.com.br/advento/sitemap.xml
